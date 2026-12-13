@@ -209,6 +209,43 @@ describe('server', () => {
 
 });
 
+describe('listen', () => {
+
+    function create (opts) {
+        return new uWSServer({
+            log,
+            signals: false,
+            handleUncaught: false,
+            timeout: 100,
+            fetch: () => new Response('ok'),
+            ...opts
+        });
+    }
+
+    it('should fail to listen on a port that is in use by default', async () => {
+        let a = create({ port: 0 });
+        await new Promise(res => a.listen(res));
+        let b = create({ port: a.port });
+        await rejects(b.listen(), /failed to listen on/);
+        await a.close();
+    });
+
+    it('should share a port when reusePort is enabled', async () => {
+        let a = create({ port: 0, reusePort: true });
+        await new Promise(res => a.listen(res));
+        // Note: Port 0 skips SO_REUSEPORT, so rebind the allocated port
+        let port = a.port;
+        await a.close();
+        a = create({ port, reusePort: true });
+        let b = create({ port, reusePort: true });
+        await new Promise(res => a.listen(res));
+        await new Promise(res => b.listen(res));
+        assert.equal(b.port, port);
+        await Promise.all([a.close(), b.close()]);
+    });
+
+});
+
 describe('close', () => {
 
     function create (opts) {

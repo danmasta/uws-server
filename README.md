@@ -107,11 +107,12 @@ Name | Type | Description
 `fetch` | *`function`* | Function to use when generating a [`Response`](https://developer.mozilla.org/en-US/docs/Web/API/Response). Default is `undefined`
 `bind` | *`string`* | Address to bind server to. This can be a wildcard address (`::`, `0.0.0.0`), loopback address (`127.0.0.1`, `::1`, `localhost`), or a specific interface address (`10.0.0.1`). Default is `::`
 `port` | *`number`* | Port to listen on (`undefined` or `null` will allocate a random port). Default is `undefined`
+`reusePort` | *`boolean`* | Set `SO_REUSEPORT` on the listen socket. This lets multiple server instances bind the same port and share traffic. If disabled, `listen` will fail when the port is already in use. Default is `false`
 `defaultHost` | *`string`* | Default host to use for requests without a host header. Default is `undefined`
-`ssl` | *`boolean`* | Enable `SSL`. You will need to supply `app` options for the key/cert configuration. Default is `false`
+`ssl` | *`boolean`* | Enable `SSL`. You will need to supply `appOptions` for the key/cert configuration. Default is `false`
 `http3` | *`boolean`* | Enable `HTTP/3`. This is [experimental](https://github.com/uNetworking/uWebSockets/issues/1280). Default is `false`
 `createServer` | *`function`* | Custom function to use when generating the server instance. Default is `undefined`
-`app` | *`object`* | Custom [`AppOptions`](https://unetworking.github.io/uWebSockets.js/generated/interfaces/AppOptions.html) to pass to `uWebSockets` on server instance creation. Default is `undefined`
+`appOptions` | *`object`* | Custom [`AppOptions`](https://unetworking.github.io/uWebSockets.js/generated/interfaces/AppOptions.html) to pass to `uWebSockets` on server instance creation. Default is `undefined`
 `uws` | *`object`* | `uWebSockets` default export to use for generating server instances. If this is not set, it will be loaded via dynamic import on `listen`. Default is `undefined`
 `globals` | *`boolean`* | If `true`, overrides the built-in `Request` and `Response` globals with lightweight versions that are lazily created when accessed. Note: This is required for the fastest response path. When disabled, framework responses are full built-in `Response` objects, which are slower to create and stream. Default is `true`
 `discardMax` | *`number`* | Maximum unread request body bytes to drain when a response is sent without reading the body. Larger or unknown remainders respond with `connection: close` instead, so clients don't reuse a connection that is still mid-request. Default is `32768`
@@ -122,7 +123,7 @@ Name | Type | Description
 `flushTimeout` | *`number`* | Maximum time to wait for the log flush before exiting the process in milliseconds. Default is `1000`
 `timeout` | *`number`* | Maximum time to wait for connections to drain during graceful shutdown in milliseconds. Default is `10000`
 `listen` | *`boolean`* | Start listen socket on server create. Default is `false`
-`signals` | *`string\|string[]`* | [Signals](https://nodejs.org/api/os.html#signal-constants) to listen to for graceful shutdown. Repeats within `200` milliseconds are ignored (a tty and a process supervisor can both deliver the same signal), otherwise trigger a force exit with code `128 + signal number`. Default is `['SIGINT', 'SIGTERM']`
+`signals` | *`string\|string[]`* | [Signals](https://nodejs.org/api/os.html#signal-constants) to listen to for graceful shutdown. Repeats within `200` milliseconds are ignored (a TTY and a process supervisor can both deliver the same signal), otherwise trigger a force exit with code `128 + signal number`. Default is `['SIGINT', 'SIGTERM']`
 `exitOnSignal` | *`boolean`* | Enable exiting process after signal shutdown. Default is `true`
 `handleUncaught` | *`boolean`* | Enable handling uncaught exceptions and rejections. Default is `true`
 `exitOnUncaught` | *`boolean`* | Enable exiting process after uncaught exception or rejection. Default is `true`
